@@ -106,7 +106,7 @@ The two approaches can also be combined, e.g. for collecting videos from a set o
 
 Once you have collected video data, you can use this mode to collect the comments on those videos. You can pick video data you have collected in the current project (or upload a video CSV), optionally sample it down to a manageable number of videos, and then fetch all available comments. Comment data includes the comment text, like count, timestamp and reply count.
 
-Replies to comments can be collected too, by ticking **Include replies**. The TikTok API only returns replies with a separate request for each comment that has them, so this can use many more requests than the comments themselves. Replies are saved alongside the comments, with the text of the comment they reply to, so comment threads can be reconstructed.
+Replies to comments can be collected too, but following changes to the API, this has to be done seperately by ticking **Include replies**. This will go through the comments, check for replies, and add the to the output. However, since it uses a request for each comment, this will use many more requests than the comments themselves. To that end, I suggest limiting reply collections to videos that are of particular interest when working with bigger datasets. Replies are saved alongside the comments, with the text of the comment they reply to, so comment threads can be reconstructed.
 
 The tool shows an estimate of how many API requests a collection run will use before you start, so you can manage your daily allowance (1,000 requests per day, shared across all modes except follower/following requests).
 
