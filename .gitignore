@@ -212,5 +212,10 @@ tiktok_groups.json
 tiktok_thumbnail_cache.json
 tiktok_flagged_accounts.json
 *.csv
+.env
+tiktok_app_settings.json
+TikTok Projects/
+*.checkpoint.json
+*.tmp
 *.txt
 skipped.txt
