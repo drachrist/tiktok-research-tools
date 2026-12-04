@@ -24,7 +24,7 @@ If you are on a Windows computer, getting started takes four steps:
 
 **Step 1: Install Python**
 
-Python is the programming language this tool runs on. If you do not already have it, download and install it from [python.org](https://www.python.org/downloads/). Python 3.8 or higher is required, but any stable release should work.
+Python is the programming language this tool runs on. If you do not already have it, download and install it from [python.org](https://www.python.org/downloads/). Python 3.9 or higher is required, but any stable release should work.
 During installation, make sure to tick the box that says **"Add Python to PATH"** before clicking Install.
 
 **Step 2: Download this tool**
@@ -37,7 +37,11 @@ Open the folder you just unzipped and double-click **run_tiktok_app.bat**. A sma
 
 **Step 4: Enter your credentials**
 
-In the sidebar on the left, enter your TikTok Research API client key and client secret. Optionally, you can click **💾** to save them. You will only need to do this once, as they will be remembered for future sessions. Your credentials are stored only on your own computer and are never shared with anyone (note that sharing your credentials with people outside the specified project team goes against the Research API Terms of Service and can get your access revoked).
+In the sidebar on the left, enter your TikTok Research API client key and client secret under **API credentials**. Optionally, you can click **💾 Save** to save them. You will only need to do this once, as they will be remembered for future sessions. Your credentials are stored only on your own computer and are never shared with anyone (note that sharing your credentials with people outside the specified project team goes against the Research API Terms of Service and can get your access revoked).
+
+**Step 5: Create a project**
+
+Also in the sidebar, choose **Create new project** and give it a name, for example the topic you are researching. Everything you collect is saved inside this project (see [Where Your Data Is Saved](#where-your-data-is-saved)).
 
 You are now ready to collect data!
 
@@ -47,7 +51,7 @@ You are now ready to collect data!
 
 **Step 1: Install Python**
 
-Download and install Python from [python.org](https://www.python.org/downloads/) if you do not already have it. Python 3.8 or higher is required, but any stable release should work.
+Download and install Python from [python.org](https://www.python.org/downloads/) if you do not already have it. Python 3.9 or higher is required, but any stable release should work.
 
 **Step 2: Download this tool**
 
@@ -58,7 +62,7 @@ Click the green **Code** button at the top of this page, then click **Download Z
 Open a Terminal, navigate to the folder you just unzipped, and run:
 
 ```
-pip install streamlit requests
+pip install --upgrade -r requirements
 ```
 
 **Step 4: Launch the tool**
@@ -73,7 +77,11 @@ The tool will open automatically in your web browser.
 
 **Step 5: Enter your credentials**
 
-In the sidebar on the left, enter your TikTok Research API client key and client secret. Optionally, you can click **💾** to save them. You will only need to do this once, as they will be remembered for future sessions. Your credentials are stored only on your own computer and are never shared with anyone.
+In the sidebar on the left, enter your TikTok Research API client key and client secret under **API credentials**. Optionally, you can click **💾 Save** to save them. You will only need to do this once, as they will be remembered for future sessions. Your credentials are stored only on your own computer and are never shared with anyone.
+
+**Step 6: Create a project**
+
+Also in the sidebar, choose **Create new project** and give it a name. Everything you collect is saved inside this project (see [Where Your Data Is Saved](#where-your-data-is-saved)).
 
 ---
 
@@ -87,36 +95,50 @@ This is the core mode of the tool. You can collect video metadata in two ways:
 
 **By account**: enter a list of TikTok usernames and the tool will collect all of their videos within a date range you specify. This is useful when you have identified a set of relevant accounts and want to build a complete dataset of their content. No keywords or hashtags are needed.
 
-**By keyword or hashtag**: build a search query using combinations of keywords and hashtags, joined with AND, OR and NOT logic. This is more similar to how most social media research tools work.
+**By keyword or hashtag**: build a search query from groups of keywords and hashtags. Each group is set to *must match*, *match at least one* or *exclude*, which together cover AND, OR and NOT logic. This is more similar to how most social media research tools work.
 
-The two approaches can also be combined, e.g. for collecting videos from a set of accounts that also mention a particular keyword. Additionally, a filter can be applied to ensure a minimum level of engagement (likes, shares, comments) to ensure that the data you collect is relevant for your research.
+The two approaches can also be combined, e.g. for collecting videos from a set of accounts that also mention a particular keyword. Additionally, a filter can be applied to ensure a minimum level of engagement (views or comments) to ensure that the data you collect is relevant for your research.
 
 * Video data includes: post date, username, region, video description, auto-generated transcription (voice to text), music ID, like count, comment count, share count, view count, hashtags, AIGC (AI-generated content) labels, and more.
-* Note that the TikTok API only allows queries covering 30 days at a time. If you select a longer date range, the tool handles this automatically by splitting it into monthly chunks.
+* Note that the TikTok API only allows queries covering 30 days at a time, and within each query it returns the newest videos first. The tool splits your date range into days, weeks or months, and you can limit how many pages are collected for each, so that a few busy days don't use up your requests before earlier days are reached.
 
 ### Collect Comment Data
 
-Once you have collected video data, you can use this mode to collect the comments on those videos. You can load the video CSV you collected in the previous step, optionally sample it down to a manageable number of videos, and then fetch all available comments. Comment data includes the comment text, like count, timestamp, and reply structure, which allows comment threads to be reconstructed.
+Once you have collected video data, you can use this mode to collect the comments on those videos. You can pick video data you have collected in the current project (or upload a video CSV), optionally sample it down to a manageable number of videos, and then fetch all available comments. Comment data includes the comment text, like count, timestamp and reply count.
+
+Replies to comments can be collected too, by ticking **Include replies**. The TikTok API only returns replies with a separate request for each comment that has them, so this can use many more requests than the comments themselves. Replies are saved alongside the comments, with the text of the comment they reply to, so comment threads can be reconstructed.
 
 The tool shows an estimate of how many API requests a collection run will use before you start, so you can manage your daily allowance (1,000 requests per day, shared across all modes except follower/following requests).
 
 ### Collect User Data
 
-Query user-level information for a list of accounts, including their pinned videos, liked videos, followers, and following lists.
+Query user-level information for a list of accounts, including their profile info, pinned videos, liked videos, followers, and following lists.
 
-### Playlist Info
+### Collect Playlist Data
 
 Retrieve the metadata and full video ID list for one or more TikTok playlists, using the numeric playlist ID from the playlist URL.
 
-### TikTok Shop
+### Collect TikTok Shop Data
 
 Query TikTok Shop data for shops operating in the EU, including shop details, product listings, and customer reviews. Can be run step by step or as a single workflow from shop name through to reviews.
 
 ---
 
+## Where Your Data Is Saved
+
+Everything you collect is saved in a **project**, which you choose or create in the sidebar. Each project has a folder for each kind of data (`video_data`, `comment_data`, `user_data`, `playlist_data` and `shop_data`), and each time you collect data it is saved as a **collection** inside the right folder: one named dataset, such as `video_data/climate_20260101-20260131`.
+
+Alongside the data, each collection keeps a record of the settings and exact query used and a log of every run, which is useful when documenting how a dataset was built for a methods section.
+
+If a collection run stops because the daily request limit has been reached, just run it again with the same settings after midnight UTC: the tool selects the same collection and carries on where it stopped.
+
+Projects are kept in a folder called `TikTok Projects` next to the tool. You can choose a different location in the sidebar.
+
+---
+
 ## Saving Query Presets
 
-If you have a query you want to run again in future, for example a particular combination of accounts or keywords, you can save it as a named preset using the sidebar. Presets are stored locally in a file called `tiktok_presets.json` in the same folder as the tool.
+If you have a query you want to run again in future, for example a particular combination of accounts or keywords, you can save it as a named preset under **Load or save settings** in Collect Video Data. Presets are stored locally in a file called `tiktok_presets.json` in the same folder as the tool and can be used in any project.
 
 ---
 
@@ -125,6 +147,8 @@ If you have a query you want to run again in future, for example a particular co
 The TikTok Research API allows **1,000 requests per day** (reset at midnight UTC), shared across all endpoints. Each request returns up to 100 records, giving a theoretical maximum of 100,000 records per day. The tool displays request estimates before collection runs where possible.
 
 For followers and following endpoints, the daily limit is 20,000 requests.
+
+When the limit is reached, the run stops and keeps everything collected so far. Running it again the next day continues where it stopped.
 
 ---
 
@@ -145,6 +169,11 @@ All data collected by this tool is saved locally to your own computer. Nothing i
 - **Indexing delay**: new videos can take up to 48 hours to appear in API results, which limits applicability for real-time data collection.
 - **Unavailable accounts**: some accounts may return errors even when publicly visible. The tool identifies these automatically and continues collecting from the remaining accounts.
 - **TikTok Shop**: shop data is only available for shops operating in the EU.
+
+---
+## What's New
+
+See [CHANGELOG.md](CHANGELOG.md) for changes in each version, including notes on upgrading from version 1.0.
 
 ---
 ## Citing This Tool
