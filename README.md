@@ -8,6 +8,8 @@ An earlier, more limited version of the data collection approach implemented her
 
 > Christiansen, A., Craythorne, S.-L., Crawford, P., Larkin, M., Gohil, A., Strutt, S., & Page, R. (2025). Multimodal Analysis of Stories Told by Mental Health Influencers on TikTok. *Health Expectations*, 28(3), e70226. https://doi.org/10.1111/hex.70226
 
+**Please note**: this is an independent tool. It is not made, endorsed or supported by TikTok, and is not affiliated with TikTok in any way.
+
 ---
 
 ## **Before You Start**
