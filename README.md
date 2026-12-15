@@ -10,6 +10,8 @@ An earlier, more limited version of the data collection approach implemented her
 
 **Please note**: this is an independent tool. It is not made, endorsed or supported by TikTok, and is not affiliated with TikTok in any way.
 
+Also, note that since 1.1, Claude is being used experimentally to improve UI and keep the tool in line with changes to the API and TikTok TOS.
+
 ---
 
 ## **Before You Start**
